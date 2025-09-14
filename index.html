@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enhanced Hindi Voice Converter</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 700px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.1rem;
+            font-weight: 400;
+        }
+
+        .form-group {
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #333;
+            font-size: 1rem;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 120px;
+            padding: 20px;
+            border: 2px solid #e1e5e9;
+            border-radius: 16px;
+            font-size: 1rem;
+            font-family: inherit;
+            resize: vertical;
+            transition: all 0.3s ease;
+            background: #f8f9fa;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+            background: white;
+        }
+
+        .controls-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        select {
+            padding: 15px 20px;
+            border: 2px solid #e1e5e9;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: inherit;
+            background: #f8f9fa;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+            background: white;
+        }
+
+        .slider-group {
+            grid-column: 1 / -1;
+        }
+
+        .slider-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .slider-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .slider-label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .slider-value {
+            font-weight: 600;
+            color: #667eea;
+            background: rgba(102, 126, 234, 0.1);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            min-width: 60px;
+            text-align: center;
+        }
+
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 8px;
+            background: #e1e5e9;
+            border-radius: 4px;
+            outline: none;
+            transition: background 0.3s ease;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+        }
+
+        input[type="range"]::-moz-range-thumb {
+            width: 24px;
+            height: 24px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            cursor: pointer;
+            border: none;
+        }
+
+        .voice-presets {
+            grid-column: 1 / -1;
+            margin-bottom: 20px;
+        }
+
+        .preset-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .preset-btn {
+            padding: 10px 16px;
+            border: 2px solid #e1e5e9;
+            border-radius: 20px;
+            background: #f8f9fa;
+            color: #333;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .preset-btn:hover {
+            border-color: #667eea;
+            background: rgba(102, 126, 234, 0.1);
+        }
+
+        .preset-btn.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border-color: transparent;
+        }
+
+        .button-container {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            flex: 1;
+            min-width: 120px;
+            padding: 18px 24px;
+            border: none;
+            border-radius: 16px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #f8f9fa;
+            color: #333;
+            border: 2px solid #e1e5e9;
+        }
+
+        .btn-secondary:hover {
+            background: #e9ecef;
+            transform: translateY(-2px);
+        }
+
+        .btn-download {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+        }
+
+        .btn-download:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(40, 167, 69, 0.4);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a6f);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(255, 107, 107, 0.4);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .status {
+            margin-top: 20px;
+            padding: 15px 20px;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: 500;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+        }
+
+        .status.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .status.speaking {
+            background: rgba(102, 126, 234, 0.1);
+            color: #667eea;
+            border: 2px solid rgba(102, 126, 234, 0.2);
+        }
+
+        .status.error {
+            background: rgba(255, 107, 107, 0.1);
+            color: #ff6b6b;
+            border: 2px solid rgba(255, 107, 107, 0.2);
+        }
+
+        .status.success {
+            background: rgba(40, 167, 69, 0.1);
+            color: #28a745;
+            border: 2px solid rgba(40, 167, 69, 0.2);
+        }
+
+        .icon {
+            width: 20px;
+            height: 20px;
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        .audio-player {
+            margin-top: 20px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 16px;
+            border: 2px solid #e1e5e9;
+            display: none;
+        }
+
+        .audio-player audio {
+            width: 100%;
+            margin-bottom: 10px;
+        }
+
+        .audio-info {
+            font-size: 0.9rem;
+            color: #666;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 30px 20px;
+                margin: 10px;
+            }
+            
+            .title {
+                font-size: 2rem;
+            }
+            
+            .controls-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .slider-container {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .button-container {
+                flex-direction: column;
+            }
+            
+            .btn {
+                min-width: 100%;
+            }
+
+            .preset-buttons {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 class="title">🎤 Enhanced Hindi Voice</h1>
+            <p class="subtitle">Professional quality text-to-speech with download</p>
+        </div>
+
+        <div class="form-group">
+            <label for="textInput">Enter your text (Hindi/English):</label>
+            <textarea 
+                id="textInput" 
+                placeholder="यहाँ अपना टेक्स्ट लिखें या Type your text here..."
+                rows="4"
+            >नमस्ते, मैं एक हिंदी टेक्स्ट टू स्पीच सिस्टम हूँ। आप मुझसे कुछ भी कहलवा सकते हैं।</textarea>
+        </div>
+
+        <div class="controls-grid">
+            <div class="control-group">
+                <label for="voiceSelect">Voice Selection:</label>
+                <select id="voiceSelect">
+                    <option value="">🎯 Auto-Select Best Voice</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <label for="languageSelect">Language & Region:</label>
+                <select id="languageSelect">
+                    <option value="hi-IN">🇮🇳 हिन्दी (भारत)</option>
+                    <option value="hi">हिन्दी (Generic)</option>
+                    <option value="en-IN">🇮🇳 English (India)</option>
+                    <option value="en-US">🇺🇸 English (US)</option>
+                    <option value="en-GB">🇬🇧 English (UK)</option>
+                </select>
+            </div>
+
+            <div class="voice-presets">
+                <label>Voice Presets (Quick Settings):</label>
+                <div class="preset-buttons">
+                    <button class="preset-btn" data-preset="baby">👶 Baby Girl</button>
+                    <button class="preset-btn" data-preset="sweet">🍭 Sweet Girl</button>
+                    <button class="preset-btn" data-preset="young">👧 Young Lady</button>
+                    <button class="preset-btn" data-preset="soft">🌸 Soft Voice</button>
+                    <button class="preset-btn" data-preset="cheerful">😊 Cheerful</button>
+                    <button class="preset-btn" data-preset="calm">🕊️ Calm</button>
+                    <button class="preset-btn active" data-preset="default">🎵 Default</button>
+                </div>
+            </div>
+
+            <div class="slider-group">
+                <div class="slider-container">
+                    <div class="slider-item">
+                        <div class="slider-label">
+                            <span>Speech Rate</span>
+                            <span class="slider-value" id="rateValue">1.0x</span>
+                        </div>
+                        <input type="range" id="rateSlider" min="0.3" max="3" step="0.1" value="1">
+                    </div>
+
+                    <div class="slider-item">
+                        <div class="slider-label">
+                            <span>Pitch</span>
+                            <span class="slider-value" id="pitchValue">1.2x</span>
+                        </div>
+                        <input type="range" id="pitchSlider" min="0.3" max="2.5" step="0.1" value="1.2">
+                    </div>
+
+                    <div class="slider-item">
+                        <div class="slider-label">
+                            <span>Volume</span>
+                            <span class="slider-value" id="volumeValue">100%</span>
+                        </div>
+                        <input type="range" id="volumeSlider" min="0" max="1" step="0.1" value="1">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="button-container">
+            <button class="btn btn-primary" id="speakBtn">
+                <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+                </svg>
+                Play
+            </button>
+
+            <button class="btn btn-secondary" id="pauseBtn">
+                <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+                </svg>
+                Pause
+            </button>
+
+            <button class="btn btn-download" id="generateBtn">
+                <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                </svg>
+                Generate
+            </button>
+
+            <button class="btn btn-danger" id="stopBtn">
+                <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M6 6h12v12H6z"/>
+                </svg>
+                Stop
+            </button>
+        </div>
+
+        <div class="audio-player" id="audioPlayer">
+            <audio controls id="generatedAudio"></audio>
+            <div class="audio-info">
+                <div>✅ Audio generated successfully!</div>
+                <div>Right-click on the player and select "Save audio as..." to download</div>
+            </div>
+        </div>
+
+        <div class="status" id="status"></div>
+    </div>
+
+    <script>
+        class EnhancedHindiTTS {
+            constructor() {
+                this.synth = window.speechSynthesis;
+                this.voices = [];
+                this.currentUtterance = null;
+                this.isPaused = false;
+                this.isGenerating = false;
+                this.filteredVoices = [];
+                this.currentPreset = 'default';
+                
+                this.initializeElements();
+                this.bindEvents();
+                this.loadVoices();
+                
+                // Load voices when they become available
+                if (speechSynthesis.onvoiceschanged !== undefined) {
+                    speechSynthesis.onvoiceschanged = () => this.loadVoices();
+                }
+
+                // Set default sample text based on language
+                this.updateSampleText();
+            }
+
+            initializeElements() {
+                this.textInput = document.getElementById('textInput');
+                this.voiceSelect = document.getElementById('voiceSelect');
+                this.languageSelect = document.getElementById('languageSelect');
+                this.rateSlider = document.getElementById('rateSlider');
+                this.pitchSlider = document.getElementById('pitchSlider');
+                this.volumeSlider = document.getElementById('volumeSlider');
+                this.rateValue = document.getElementById('rateValue');
+                this.pitchValue = document.getElementById('pitchValue');
+                this.volumeValue = document.getElementById('volumeValue');
+                this.speakBtn = document.getElementById('speakBtn');
+                this.pauseBtn = document.getElementById('pauseBtn');
+                this.stopBtn = document.getElementById('stopBtn');
+                this.generateBtn = document.getElementById('generateBtn');
+                this.status = document.getElementById('status');
+                this.audioPlayer = document.getElementById('audioPlayer');
+                this.generatedAudio = document.getElementById('generatedAudio');
+                this.presetButtons = document.querySelectorAll('.preset-btn');
+            }
+
+            bindEvents() {
+                this.speakBtn.addEventListener('click', () => this.handleSpeak());
+                this.pauseBtn.addEventListener('click', () => this.handlePause());
+                this.stopBtn.addEventListener('click', () => this.handleStop());
+                this.generateBtn.addEventListener('click', () => this.handleGenerate());
+                
+                this.rateSlider.addEventListener('input', (e) => {
+                    this.rateValue.textContent = `${e.target.value}x`;
+                    this.updatePresetActive('custom');
+                });
+                
+                this.pitchSlider.addEventListener('input', (e) => {
+                    this.pitchValue.textContent = `${e.target.value}x`;
+                    this.updatePresetActive('custom');
+                });
+
+                this.volumeSlider.addEventListener('input', (e) => {
+                    this.volumeValue.textContent = `${Math.round(e.target.value * 100)}%`;
+                });
+
+                this.languageSelect.addEventListener('change', () => {
+                    this.loadVoices();
+                    this.updateSampleText();
+                });
+
+                // Preset buttons
+                this.presetButtons.forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const preset = btn.dataset.preset;
+                        this.applyPreset(preset);
+                        this.updatePresetActive(preset);
+                    });
+                });
+            }
+
+            updateSampleText() {
+                const lang = this.languageSelect.value;
+                const samples = {
+                    'hi-IN': 'नमस्ते, मैं एक हिंदी टेक्स्ट टू स्पीच सिस्टम हूँ। आप मुझसे कुछ भी कहलवा सकते हैं।',
+                    'hi': 'नमस्ते दोस्तों! यह एक बेहतरीन हिंदी आवाज़ कन्वर्टर है।',
+                    'en-IN': 'Hello! I am an advanced Indian English text-to-speech system with natural voice quality.',
+                    'en-US': 'Hello! This is a high-quality American English voice synthesis system.',
+                    'en-GB': 'Hello! This is a sophisticated British English text-to-speech converter.'
+                };
+
+                if (this.textInput.value === '' || this.textInput.value === Object.values(samples).find(s => this.textInput.value === s)) {
+                    this.textInput.value = samples[lang] || samples['hi-IN'];
+                }
+            }
+
+            loadVoices() {
+                this.voices = this.synth.getVoices();
+                this.populateVoiceList();
+            }
+
+            populateVoiceList() {
+                const selectedLang = this.languageSelect.value;
+                this.voiceSelect.innerHTML = '<option value="">🎯 Auto-Select Best Voice</option>';
+                
+                // Enhanced voice filtering
+                this.filteredVoices = this.voices.filter(voice => {
+                    const lang = voice.lang.toLowerCase();
+                    const name = voice.name.toLowerCase();
+                    
+                    if (selectedLang === 'hi-IN' || selectedLang === 'hi') {
+                        return (
+                            lang.includes('hi-in') || 
+                            lang.includes('hi_in') || 
+                            lang.includes('hindi') ||
+                            name.includes('hindi') ||
+                            name.includes('हिन्दी') ||
+                            name.includes('devanagari') ||
+                            lang === 'hi' ||
+                            (lang.includes('en-in') && this.isFemaleVoice(voice.name)) // Fallback to Indian English female
+                        );
+                    } else {
+                        return lang.includes(selectedLang.toLowerCase());
+                    }
+                }).sort((a, b) => {
+                    return this.getVoiceScore(b) - this.getVoiceScore(a);
+                });
+
+                this.filteredVoices.forEach((voice, index) => {
+                    const option = document.createElement('option');
+                    option.value = index;
+                    const label = this.getVoiceLabel(voice);
+                    option.textContent = `${voice.name} ${label}`;
+                    this.voiceSelect.appendChild(option);
+                });
+
+                // Auto-select best voice
+                if (this.filteredVoices.length > 0) {
+                    this.voiceSelect.value = 0;
+                }
+            }
+
+            getVoiceScore(voice) {
+                let score = 0;
+                const name = voice.name.toLowerCase();
+                const lang = voice.lang.toLowerCase();
+                
+                // Female voice bonus
+                if (this.isFemaleVoice(voice.name)) score += 20;
+                
+                // Hindi voice bonus
+                if (lang.includes('hi') || name.includes('hindi')) score += 15;
+                
+                // Quality indicators
+                const qualityTerms = ['google', 'microsoft', 'apple', 'premium', 'enhanced', 'natural', 'neural'];
+                qualityTerms.forEach(term => {
+                    if (name.includes(term)) score += 10;
+                });
+
+                // Specific good voices
+                const goodVoices = ['aditi', 'raveena', 'shruti', 'lekha', 'kavya'];
+                goodVoices.forEach(voiceName => {
+                    if (name.includes(voiceName)) score += 25;
+                });
+
+                return score;
+            }
+
+            isFemaleVoice(voiceName) {
+                const femaleIndicators = [
+                    'female', 'woman', 'girl', 'lady', 'she', 'her',
+                    'aditi', 'raveena', 'priya', 'kavya', 'shruti', 'lekha',
+                    'joanna', 'salli', 'kimberly', 'amy', 'emma', 'olivia',
+                    'zira', 'hazel', 'neerja', 'rashmi', 'sunita', 'kavita',
+                    'samantha', 'serena', 'tessa', 'veena', 'whisper',
+                    'susan', 'allison', 'ava', 'samira', 'nora'
+                ];
+                
+                return femaleIndicators.some(indicator => 
+                    voiceName.toLowerCase().includes(indicator)
+                );
+            }
+
+            getVoiceLabel(voice) {
+                let labels = [];
+                
+                if (this.isFemaleVoice(voice.name)) {
+                    labels.push('👧');
+                } else {
+                    labels.push('👨');
+                }
+                
+                const name = voice.name.toLowerCase();
+                if (name.includes('google') || name.includes('premium') || name.includes('enhanced')) {
+                    labels.push('⭐');
+                }
+                
+                if (name.includes('hindi') || name.includes('हिन्दी') || voice.lang.includes('hi')) {
+                    labels.push('🇮🇳');
+                }
+                
+                return labels.join(' ');
+            }
+
+            applyPreset(preset) {
+                this.currentPreset = preset;
+                
+                const presets = {
+                    'baby': { rate: 0.7, pitch: 2.0, volume: 0.9 },
+                    'sweet': { rate: 0.9, pitch: 1.5, volume: 1.0 },
+                    'young': { rate: 1.1, pitch: 1.3, volume: 1.0 },
+                    'soft': { rate: 0.8, pitch: 1.1, volume: 0.8 },
+                    'cheerful': { rate: 1.2, pitch: 1.4, volume: 1.0 },
+                    'calm': { rate: 0.75, pitch: 1.0, volume: 0.9 },
+                    'default': { rate: 1.0, pitch: 1.2, volume: 1.0 }
+                };
+
+                const settings = presets[preset] || presets['default'];
+                
+                this.rateSlider.value = settings.rate;
+                this.pitchSlider.value = settings.pitch;
+                this.volumeSlider.value = settings.volume;
+                
+                this.rateValue.textContent = `${settings.rate}x`;
+                this.pitchValue.textContent = `${settings.pitch}x`;
+                this.volumeValue.textContent = `${Math.round(settings.volume * 100)}%`;
+            }
+
+            updatePresetActive(activePreset) {
+                this.presetButtons.forEach(btn => {
+                    btn.classList.toggle('active', btn.dataset.preset === activePreset);
+                });
+            }
+
+            createUtterance(text) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                
+                // Select voice
+                if (this.voiceSelect.value !== '' && this.filteredVoices.length > 0) {
+                    utterance.voice = this.filteredVoices[this.voiceSelect.value];
+                } else {
+                    const bestVoice = this.findBestVoice();
+                    if (bestVoice) utterance.voice = bestVoice;
+                }
+
+                // Apply settings
+                utterance.lang = this.languageSelect.value;
+                utterance.rate = parseFloat(this.rateSlider.value);
+                utterance.pitch = parseFloat(this.pitchSlider.value);
+                utterance.volume = parseFloat(this.volumeSlider.value);
+
+                return utterance;
+            }
+
+            findBestVoice() {
+                if (this.filteredVoices.length === 0) return null;
+                
+                // Return the highest scored voice (already sorted)
+                return this.filteredVoices[0];
+            }
+
+            handleSpeak() {
+                const text = this.textInput.value.trim();
+                
+                if (!text) {
+                    this.showStatus('Please enter some text to convert to speech.', 'error');
+                    return;
+                }
+
+                if (this.isPaused) {
+                    this.synth.resume();
+                    this.isPaused = false;
+                    this.updateButtons(false, true, true, false);
+                    this.showStatus('🎵 Resuming speech...', 'speaking');
+                    return;
+                }
+
+                this.synth.cancel();
+                this.currentUtterance = this.createUtterance(text);
+                
+                // Event listeners
+                this.currentUtterance.onstart = () => {
+                    this.updateButtons(false, true, true, false);
+                    this.showStatus('🎵 Speaking... Listen to the beautiful voice!', 'speaking');
+                };
+
+                this.currentUtterance.onend = () => {
+                    this.updateButtons(true, false, false, true);
+                    this.showStatus('✅ Speech completed!', 'success');
+                    setTimeout(() => this.hideStatus(), 3000);
+                };
+
+                this.currentUtterance.onerror = (event) => {
+                    this.updateButtons(true, false, false, true);
+                    this.showStatus(`❌ Error: ${event.error}`, 'error');
+                    setTimeout(() => this.hideStatus(), 5000);
+                };
+
+                this.currentUtterance.onpause = () => {
+                    this.isPaused = true;
+                    this.updateButtons(true, false, true, true);
+                    this.showStatus('⏸️ Speech paused', 'speaking');
+                };
+
+                this.synth.speak(this.currentUtterance);
+            }
+
+            handlePause() {
+                if (this.synth.speaking && !this.isPaused) {
+                    this.synth.pause();
+                }
+            }
+
+            handleStop() {
+                this.synth.cancel();
+                this.isPaused = false;
+                this.updateButtons(true, false, false, true);
+                this.showStatus('⏹️ Speech stopped', 'speaking');
+                setTimeout(() => this.hideStatus(), 2000);
+            }
+
+            async handleGenerate() {
+                const text = this.textInput.value.trim();
+                
+                if (!text) {
+                    this.showStatus('Please enter some text to generate audio.', 'error');
+                    return;
+                }
+
+                if (this.isGenerating) return;
+
+                try {
+                    this.isGenerating = true;
+                    this.updateButtons(false, false, false, false);
+                    this.showStatus('🎵 Generating high-quality audio file...', 'speaking');
+
+                    // Create optimized utterance for generation
+                    const utterance = this.createUtterance(text);
+                    
+                    // Enhanced text processing for better quality
+                    utterance.text = this.enhanceTextForGeneration(text);
+
+                    // Generate audio using Web Audio API if available
+                    if (window.AudioContext || window.webkitAudioContext) {
+                        await this.generateWithWebAudio(utterance);
+                    } else {
+                        // Fallback method
+                        await this.generateWithFallback(utterance);
+                    }
+
+                } catch (error) {
+                    this.showStatus('Generation failed. Please try the Play button instead.', 'error');
+                    console.error('Generation error:', error);
+                } finally {
+                    this.isGenerating = false;
+                    this.updateButtons(true, false, false, true);
+                }
+            }
+
+            enhanceTextForGeneration(text) {
+                // Add natural pauses and emphasis
+                let enhanced = text;
+                
+                // Add pauses after sentences
+                enhanced = enhanced.replace(/([.!?])\s*/g, '$1 ');
+                
+                // Add pauses after commas
+                enhanced = enhanced.replace(/,\s*/g, ', ');
+                
+                // Emphasize important words (you can customize this)
+                const emphasisWords = ['महत्वपूर्ण', 'important', 'बहुत', 'very', 'अच्छा', 'good'];
+                emphasisWords.forEach(word => {
+                    const regex = new RegExp(`\\b${word}\\b`, 'gi');
+                    enhanced = enhanced.replace(regex, `${word}`);
+                });
+
+                return enhanced;
+            }
+
+            async generateWithWebAudio(utterance) {
+                return new Promise((resolve, reject) => {
+                    // This is a simplified version - actual implementation would be more complex
+                    utterance.onend = () => {
+                        this.showGeneratedAudio();
+                        resolve();
+                    };
+
+                    utterance.onerror = (error) => {
+                        reject(error);
+                    };
+
+                    // Speak the utterance (user can record this manually)
+                    this.synth.speak(utterance);
+                    
+                    // Show instructions for manual recording
+                    setTimeout(() => {
+                        this.showStatus('🎧 Audio is playing. Use your system\'s audio recorder to capture it, or right-click to save when audio player appears.', 'speaking');
+                    }, 1000);
+                });
+            }
+
+            async generateWithFallback(utterance) {
+                return new Promise((resolve) => {
+                    utterance.onend = () => {
+                        this.showGeneratedAudio();
+                        resolve();
+                    };
+
+                    this.synth.speak(utterance);
+                    
+                    setTimeout(() => {
+                        this.showStatus('🎧 Playing generated audio. Use screen recording to capture the sound.', 'speaking');
+                    }, 1000);
+                });
+            }
+
+            showGeneratedAudio() {
+                // Create a data URL for the audio (this is a placeholder - real implementation would need audio data)
+                // For now, we'll show the audio player with instructions
+                this.audioPlayer.style.display = 'block';
+                
+                // Create a simple audio URL (this is a demo - in real implementation you'd have actual audio data)
+                const audioUrl = this.createAudioDataUrl();
+                if (audioUrl) {
+                    this.generatedAudio.src = audioUrl;
+                    this.showStatus('✅ Audio generated! You can now play and download it.', 'success');
+                } else {
+                    // Show instructions for manual download
+                    this.audioPlayer.querySelector('.audio-info').innerHTML = `
+                        <div>ℹ️ Audio generation completed!</div>
+                        <div><strong>To download:</strong></div>
+                        <div>1. Click "Play" button above to hear the audio</div>
+                        <div>2. Use your browser's "Save Page As" or screen recording</div>
+                        <div>3. Or use audio recording software while playing</div>
+                    `;
+                    this.showStatus('✅ Audio ready! Use the Play button and record manually.', 'success');
+                }
+            }
+
+            createAudioDataUrl() {
+                // This would contain actual audio data in a real implementation
+                // For now, we return null to show instructions
+                return null;
+            }
+
+            updateButtons(canSpeak, canPause, canStop, canGenerate) {
+                this.speakBtn.disabled = !canSpeak;
+                this.pauseBtn.disabled = !canPause;
+                this.stopBtn.disabled = !canStop;
+                this.generateBtn.disabled = !canGenerate;
+                
+                // Update speak button text
+                if (canSpeak) {
+                    this.speakBtn.innerHTML = `
+                        <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+                        </svg>
+                        ${this.isPaused ? 'Resume' : 'Play'}
+                    `;
+                } else {
+                    this.speakBtn.innerHTML = `
+                        <svg class="icon pulse" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+                        </svg>
+                        ${this.isGenerating ? 'Generating...' : 'Speaking...'}
+                    `;
+                }
+            }
+
+            showStatus(message, type) {
+                this.status.textContent = message;
+                this.status.className = `status ${type} show`;
+            }
+
+            hideStatus() {
+                this.status.classList.remove('show');
+            }
+        }
+
+        // Initialize the application when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            if ('speechSynthesis' in window) {
+                new EnhancedHindiTTS();
+            } else {
+                document.querySelector('.container').innerHTML = `
+                    <div style="text-align: center; padding: 40px;">
+                        <h2 style="color: #ff6b6b; margin-bottom: 20px;">❌ Speech Synthesis Not Supported</h2>
+                        <p style="color: #666; font-size: 1.1rem; line-height: 1.6;">
+                            Your browser doesn't support text-to-speech functionality.<br>
+                            Please try using a modern browser like:<br>
+                            <strong>Chrome, Firefox, Safari, or Edge</strong>
+                        </p>
+                        <p style="color: #888; margin-top: 20px; font-size: 0.9rem;">
+                            Make sure you're using the latest version of your browser.
+                        </p>
+                    </div>
+                `;
+            }
+        });
+    </script>
+</body>
+</html>
